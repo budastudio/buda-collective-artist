@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solana Creator Lab — Step 01</title>
+  <meta name="description" content="Solana Creator Lab — Create your digital identity." />
+  <style>
+    :root { --bg:#08090c; --panel:#111318; --line:rgba(255,255,255,.12); --text:#f5f5f5; --muted:#9da3ae; --accent:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 20%,#1a1d25 0%,var(--bg) 52%); color:var(--text); font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .wrap { width:min(1100px,92vw); margin:auto; padding:34px 0 60px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:70px; }
+    .brand { letter-spacing:.14em; font-size:12px; font-weight:700; }
+    .step { color:var(--muted); font-size:12px; letter-spacing:.12em; }
+    main { display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+    h1 { font-size:clamp(44px,7vw,82px); line-height:.92; letter-spacing:-.055em; margin:0 0 26px; max-width:700px; }
+    .intro { color:#c8ccd3; font-size:18px; line-height:1.6; max-width:570px; margin-bottom:34px; }
+    .card { background:rgba(17,19,24,.82); border:1px solid var(--line); border-radius:24px; padding:28px; box-shadow:0 25px 80px rgba(0,0,0,.35); }
+    .canvas { height:330px; border:1px dashed rgba(255,255,255,.22); border-radius:18px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.01)); }
+    .orb { width:150px; height:150px; border-radius:50%; background:conic-gradient(from 20deg,#fff,#777,#111,#ddd,#fff); filter:blur(.2px); box-shadow:0 0 70px rgba(255,255,255,.13); animation:float 5s ease-in-out infinite; }
+    @keyframes float { 50% { transform:translateY(-13px) rotate(25deg) scale(1.04); } }
+    .prompt { position:absolute; bottom:18px; left:0; right:0; text-align:center; color:var(--muted); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+    label { display:block; color:var(--muted); font-size:12px; margin:22px 0 8px; letter-spacing:.08em; text-transform:uppercase; }
+    input { width:100%; padding:15px 16px; border-radius:12px; border:1px solid var(--line); background:#0b0c10; color:#fff; outline:none; font-size:15px; }
+    input:focus { border-color:rgba(255,255,255,.4); }
+    button { width:100%; margin-top:20px; padding:16px 18px; border:0; border-radius:12px; background:#f5f5f5; color:#08090c; font-weight:800; cursor:pointer; font-size:14px; transition:.2s; }
+    button:hover { transform:translateY(-1px); background:#fff; }
+    .status { margin-top:14px; color:var(--muted); font-size:12px; line-height:1.5; min-height:18px; }
+    .success { color:#fff; }
+    .footer { margin-top:70px; color:#676d77; font-size:11px; display:flex; justify-content:space-between; }
+    @media (max-width:800px) { main { grid-template-columns:1fr; gap:35px; } header { margin-bottom:45px; } .canvas { height:270px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">SOLANA CREATOR LAB</div>
+      <div class="step">STEP 01 / CREATE</div>
+    </header>
+
+    <main>
+      <section>
+        <div class="step" style="margin-bottom:18px">DIGITAL IDENTITY</div>
+        <h1>Create your digital identity.</h1>
+        <p class="intro">Make a visual expression of who you are in the digital world. This is your first step into the Solana Creator Lab.</p>
+        <p class="intro" style="font-size:14px;color:#8f949e">For this first prototype, the creation is simulated visually. Wallet connection and the on-chain claim will be added in the next step.</p>
+      </section>
+
+      <section class="card">
+        <div class="canvas" id="artCanvas" aria-label="Digital identity creation area">
+          <div class="orb"></div>
+          <div class="prompt">Your identity starts here</div>
+        </div>
+        <label for="creatorName">Creator name</label>
+        <input id="creatorName" maxlength="40" placeholder="Your name or alias" autocomplete="name" />
+        <button id="createBtn">CREATE MY DIGITAL IDENTITY</button>
+        <div class="status" id="status">Step 01 of 05 — Create</div>
+      </section>
+    </main>
+
+    <div class="footer">
+      <span>CREATIVE ONBOARDING FOR WEB3</span>
+      <span>DEVNET MVP</span>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('createBtn');
+    const nameInput = document.getElementById('creatorName');
+    const status = document.getElementById('status');
+    btn.addEventListener('click', () => {
+      const name = nameInput.value.trim();
+      if (!name) {
+        status.textContent = 'Give your digital identity a name first.';
+        nameInput.focus();
+        return;
+      }
+      localStorage.setItem('solanaCreatorLabName', name);
+      status.innerHTML = '<span class="success">✓ Identity created.</span> Next: connect your Solana wallet.';
+      btn.textContent = 'IDENTITY CREATED';
+      btn.disabled = true;
+      btn.style.opacity = '.65';
+    });
+  </script>
+</body>
+</html>
